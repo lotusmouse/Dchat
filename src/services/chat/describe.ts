@@ -50,8 +50,13 @@ export const describeReply = (reply: AssistantMessage): Notice | null => {
     return { text: template }
   }
   if (reply.stopReason === 'refusal') {
-    // 导入的拒绝回复优先展示归档中的模板，普通正文仍不可展示。
-    return { text: template || translate('replyRefused'), presentation: 'response' }
+    // 已收到正文时原样保留；只有空回复才显示归档模板或拒绝提示，避免空白消息。
+    const hasAnswer = reply.blocks.some(
+      (block) => block.type === 'text' && !block.isTemplate && block.text !== ''
+    )
+    return hasAnswer
+      ? null
+      : { text: template || translate('replyRefused'), presentation: 'response' }
   }
   if (template) {
     return { text: template, presentation: 'response' }

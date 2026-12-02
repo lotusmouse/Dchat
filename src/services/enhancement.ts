@@ -1,8 +1,4 @@
-import type {
-  ChatModel,
-  CreateMessageRequest,
-  MessageParam,
-} from './api/types.js'
+import type { ChatModel, MessageParam } from './api/types.js'
 
 export type EnhancementMemoryItem = {
   id: string
@@ -30,7 +26,6 @@ export type EnhancementSettings = {
   model: string
   /** 关闭深度思考时使用的模型 */
   modelOff: string
-  safety: 'standard' | 'high'
   showUsage: boolean
 }
 
@@ -46,7 +41,6 @@ type EnhancementCore = {
   model(thinkingOn?: boolean): string
   sys(): string
   ctx(messages: MessageParam[]): MessageParam[]
-  safety(): { level: 'high' } | undefined
   getSettings(): EnhancementSettings
   saveSettings(patch: Partial<EnhancementSettings>): EnhancementSettings
   defaults: EnhancementSettings
@@ -95,9 +89,4 @@ export const enhancementSystem = (fallback: string): string =>
 
 export const enhancementMessages = (messages: MessageParam[]): MessageParam[] =>
   enhancementCore()?.ctx(messages) ?? messages
-
-export const enhancementSafety = (
-  fallback: CreateMessageRequest['safety_check']
-): CreateMessageRequest['safety_check'] =>
-  (enhancementCore()?.safety() ?? fallback) as CreateMessageRequest['safety_check']
 

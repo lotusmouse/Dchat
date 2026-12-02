@@ -29,7 +29,7 @@ const sectionPages: Record<string, EnhancementPage> = {
   常驻记忆: 'memory',
   历史回忆: 'memory',
   上下文与用量: 'context',
-  模型与风控: 'model',
+  模型设置: 'model',
   语音通话: 'voice',
   外观增强: 'appearance',
   增强设置备份: 'backup',
@@ -39,7 +39,7 @@ const entries: { page: Exclude<EnhancementPage, 'home'>; label: string }[] = [
   { page: 'prompt', label: '系统提示词' },
   { page: 'memory', label: '长期记忆' },
   { page: 'context', label: '上下文与用量' },
-  { page: 'model', label: '模型与风控' },
+  { page: 'model', label: '模型设置' },
   { page: 'voice', label: '语音通话' },
   { page: 'appearance', label: '外观增强' },
   { page: 'backup', label: '增强设置备份' },
@@ -290,7 +290,7 @@ const EnhancementContent = ({ core }: { core: Core }) => {
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result)) as Partial<Settings>
-          const allowed: (keyof Settings)[] = ['system', 'systemEnabled', 'memoryEnabled', 'items', 'recallEnabled', 'recallTopK', 'bubbleSplit', 'showAvatars', 'autoCompress', 'compressedHashes', 'compressAt', 'model', 'modelOff', 'safety', 'showUsage']
+          const allowed: (keyof Settings)[] = ['system', 'systemEnabled', 'memoryEnabled', 'items', 'recallEnabled', 'recallTopK', 'bubbleSplit', 'showAvatars', 'autoCompress', 'compressedHashes', 'compressAt', 'model', 'modelOff', 'showUsage']
           const patch: Partial<Settings> = {}
           for (const key of allowed) {
             if (Object.hasOwn(data, key)) {
@@ -537,7 +537,7 @@ const EnhancementContent = ({ core }: { core: Core }) => {
         </div>
       </Section>
 
-      <Section title="模型与风控">
+      <Section title="模型设置">
         <div className={styles.enhanceMemoryAdd}>
           <input className={styles.enhanceInput} value={model} onChange={(event) => setModel(event.target.value)} spellCheck={false} />
           <Button size="s" onClick={() => { const value = model.trim() || core.defaults.model; update({ model: value }); setModel(value); showToast(`已切换到 ${value}`) }}>保存模型</Button>

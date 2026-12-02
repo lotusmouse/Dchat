@@ -1,6 +1,6 @@
 /*!
  * 增强层内核（core.js）
- * 职责：设置存储、请求钩子（system / model / safety / messages）、
+ * 职责：设置存储、请求钩子（system / model / messages）、
  *       fetch 代理（捕获本轮用量与文本）、AI 自主记忆、上下文压缩。
  * 不含任何 UI，UI 在 settings.js。数据全部留在本机 localStorage。
  */
@@ -33,7 +33,6 @@
     compressAt: 100000,
     model: 'deepseek-flash',
     modelOff: 'deepseek-flash',
-    safety: 'standard',
     showUsage: true
   };
 
@@ -289,8 +288,7 @@
   function getSettings() {
     var raw = readRaw(STORE);
     if (!Object.keys(raw).length) {
-      // 迁移：v3（上一版）或 v1。旧版的 safety 默认是 high，
-      // 用户明确要去掉这层额外风控，所以迁移时统一回落到 standard。
+      // 迁移：v3（上一版）或 v1；请求审查参数已彻底移除，不迁移旧的 safety 键。
       var old = readRaw(STORE_V3);
       if (!Object.keys(old).length) old = readRaw(STORE_V1);
       if (Object.keys(old).length) {
@@ -304,7 +302,6 @@
           compressedHashes: old.compressedHashes,
     compressAt: typeof old.compressAt === 'number' ? old.compressAt : 100000,
           model: old.model,
-          safety: 'standard',
           showUsage: true
         };
       }
@@ -317,7 +314,6 @@
     if (typeof s.system !== 'string') s.system = DEFAULT_SYSTEM;
     if (typeof s.model !== 'string' || !s.model.trim()) s.model = DEFAULT_MODEL;
     s.modelOff = MODEL_OFF; // 关闭思考固定用 flash，不允许改
-    if (s.safety !== 'standard' && s.safety !== 'high') s.safety = 'standard';
     s.systemEnabled = s.systemEnabled !== false;
     s.memoryEnabled = s.memoryEnabled !== false;
     s.recallEnabled = s.recallEnabled !== false;
@@ -699,16 +695,6 @@
     }
   }
 
-  function safety() {
-    try {
-      // standard：整个 safety_check 字段都不提交（等于官方默认检查）；
-      // high：显式要求平台加一层风险审核。
-      return getSettings().safety === 'high' ? { level: 'high' } : undefined;
-    } catch (e) {
-      return undefined;
-    }
-  }
-
   var RECALL_SNAPSHOTS = 'dshx:recall-snapshots:v1';
 
   function recallContextKey(msgs, index) {
@@ -876,8 +862,7 @@
           model: opts.model || model(),
           max_tokens: opts.maxTokens || 800,
           system: opts.system || '',
-          messages: opts.messages,
-          safety_check: safety()
+          messages: opts.messages
         })
       });
     } catch (e) {
@@ -1370,7 +1355,6 @@
     sys: sys,
     ctx: ctx,
     model: model,
-    safety: safety,
     // 外观
     getCustomCss: getCustomCss,
     getCustomCssAi: getCustomCssAi,
