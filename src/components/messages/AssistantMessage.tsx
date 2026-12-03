@@ -71,10 +71,8 @@ export const AssistantMessage = memo(function AssistantMessage({
       {answer && answerLines.length > 1 ? (
         <div className={styles.bubbleStack}>
           {answerLines.map((line, index) => (
-            <div key={index} className={styles.assistantRow}>
-              <span className={styles.avatarSlot} aria-hidden="true">
-                {showAvatars ? <ChatAvatar role="assistant" /> : null}
-              </span>
+            <div key={index} className={clsx(styles.assistantRow, showAvatars && styles.withAvatar)}>
+              {showAvatars ? <ChatAvatar role="assistant" /> : null}
               <div className={clsx(styles.assistantBubble, styles.bubbleOn)} data-dshx-bubble="ai">
                 <Markdown
                   className="ds-assistant-message-main-content"
@@ -90,10 +88,8 @@ export const AssistantMessage = memo(function AssistantMessage({
         </div>
       ) : answer ? (
         splitBubbles || showAvatars ? (
-          <div className={styles.assistantRow}>
-            <span className={styles.avatarSlot} aria-hidden="true">
-              {showAvatars ? <ChatAvatar role="assistant" /> : null}
-            </span>
+          <div className={clsx(styles.assistantRow, showAvatars && styles.withAvatar)}>
+            {showAvatars ? <ChatAvatar role="assistant" /> : null}
             <div className={clsx(styles.assistantBubble, styles.bubbleOn)} data-dshx-bubble="ai">
               <Markdown
                 className="ds-assistant-message-main-content"

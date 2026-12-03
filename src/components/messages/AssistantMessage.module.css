@@ -154,14 +154,6 @@
   width: 100%;
 }
 
-/* 增强气泡始终保留同一左侧槽位，开关头像不会改变宽度和换行。 */
-.avatarSlot {
-  display: block;
-  flex: 0 0 38px;
-  width: 38px;
-  min-height: 1px;
-}
-
 .assistantBubble {
   flex: 0 0 auto;
   min-width: 0;
@@ -175,7 +167,12 @@
   background: transparent;
   padding: 0;
   box-sizing: border-box;
-  max-width: calc(100% - 46px);
+  max-width: 100%;
+}
+
+/* 头像只占用气泡缩短出来的空间，长气泡的右边界保持不变。 */
+.withAvatar .bubbleOn {
+  max-width: calc(100% - 48px);
 }
 
 

@@ -46,10 +46,12 @@ const entries: { page: Exclude<EnhancementPage, 'home'>; label: string }[] = [
 
 const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   --dshx-glass-rgb: var(--dshx-bubble-user-rgb, 208, 204, 225);
+  border-radius: 24px 24px 8px 24px;
 }
 
 [data-dshx-bubble="ai"] {
   --dshx-glass-rgb: var(--dshx-bubble-ai-rgb, 224, 225, 227);
+  border-radius: 24px 24px 24px 8px;
 }
 
 [data-dshx-bubble="user"],
@@ -57,8 +59,6 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   box-sizing: border-box;
   padding: 8px 15px !important;
   border: 1px solid rgba(255, 255, 255, 0.78);
-  border-radius: 24px;
-  corner-shape: squircle;
   background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), var(--dshx-bubble-opacity, 0.32)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) / 2))) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
   backdrop-filter: blur(20px) saturate(1.25);
