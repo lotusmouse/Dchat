@@ -149,11 +149,10 @@ const StepItem = ({
         return (
           <div className={styles.bubbleStack}>
             {lines.map((line, index) => (
-              <div
-                key={index}
-                className={clsx(styles.assistantRow, showAvatars && styles.withAvatar)}
-              >
-                {showAvatars ? <ChatAvatar role="assistant" /> : null}
+              <div key={index} className={styles.assistantRow}>
+                <span className={styles.avatarSlot} aria-hidden="true">
+                  {showAvatars ? <ChatAvatar role="assistant" /> : null}
+                </span>
                 <div className={clsx(styles.assistantBubble, (splitBubbles || showAvatars) && styles.bubbleOn)} data-dshx-bubble="ai">
                   <Markdown
                     content={line}
@@ -169,8 +168,10 @@ const StepItem = ({
         )
       }
       return splitBubbles || showAvatars ? (
-        <div className={clsx(styles.assistantRow, showAvatars && styles.withAvatar)}>
-          {showAvatars ? <ChatAvatar role="assistant" /> : null}
+        <div className={styles.assistantRow}>
+          <span className={styles.avatarSlot} aria-hidden="true">
+            {showAvatars ? <ChatAvatar role="assistant" /> : null}
+          </span>
           <div className={clsx(styles.assistantBubble, styles.bubbleOn)} data-dshx-bubble="ai">
             <Markdown
               content={step.markdown}

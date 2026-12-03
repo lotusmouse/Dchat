@@ -603,6 +603,22 @@
   }
 }
 
+.enhanceRange {
+  width: 116px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.enhanceRangeValue {
+  min-width: 34px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 .enhanceFontControl {
   display: flex;
   min-width: 0;

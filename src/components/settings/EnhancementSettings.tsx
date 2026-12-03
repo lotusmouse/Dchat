@@ -56,14 +56,15 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
 [data-dshx-bubble="ai"] {
   box-sizing: border-box;
   padding: 8px 15px !important;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 22px;
-  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), 0.56), rgba(var(--dshx-glass-rgb), 0.28)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  corner-shape: squircle;
+  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), var(--dshx-bubble-opacity, 0.32)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) / 2))) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
   backdrop-filter: blur(20px) saturate(1.25);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.76),
-    0 4px 14px rgba(0, 0, 0, 0.06);
+    0 4px 14px rgba(0, 0, 0, 0.05);
   color: #1f1f1f;
   font-size: 14px;
   line-height: 22px;
@@ -77,7 +78,7 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
 [data-ds-dark-theme] [data-dshx-bubble="user"],
 [data-ds-dark-theme] [data-dshx-bubble="ai"] {
   border-color: rgba(255, 255, 255, 0.22);
-  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), 0.30), rgba(var(--dshx-glass-rgb), 0.15)) !important;
+  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) * 0.56)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) * 0.28))) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 4px 14px rgba(0, 0, 0, 0.18);
@@ -205,6 +206,7 @@ const EnhancementContent = ({ core }: { core: Core }) => {
   const [background, setBackground] = useState(core.getChatBg())
   const [bubble, setBubble] = useState(core.getBubbleColor())
   const [bubbleAi, setBubbleAi] = useState(core.getBubbleColorAi())
+  const [bubbleOpacity, setBubbleOpacity] = useState(core.getBubbleOpacity())
   const [customCss, setCustomCss] = useState(core.getCustomCss())
   const [customCssAi, setCustomCssAi] = useState(core.getCustomCssAi())
   const [usage, setUsage] = useState(core.lastUsage)
@@ -700,6 +702,29 @@ const EnhancementContent = ({ core }: { core: Core }) => {
                 onChange={(event) => { core.setBubbleColorAi(event.target.value); setBubbleAi(event.target.value) }}
               />
               <Button variant="outlined" size="s" onClick={() => { core.setBubbleColorAi(''); setBubbleAi('') }}>默认</Button>
+            </div>
+          }
+        />
+        <Row
+          label="气泡透明度"
+          action={
+            <div className={styles.enhanceActions}>
+              <input
+                className={styles.enhanceRange}
+                type="range"
+                aria-label="气泡透明度"
+                min="10"
+                max="80"
+                step="1"
+                value={bubbleOpacity}
+                onChange={(event) => {
+                  const value = Number(event.target.value)
+                  core.setBubbleOpacity(value)
+                  setBubbleOpacity(value)
+                }}
+              />
+              <output className={styles.enhanceRangeValue} aria-live="polite">{bubbleOpacity}%</output>
+              <Button variant="outlined" size="s" onClick={() => { core.setBubbleOpacity(32); setBubbleOpacity(32) }}>默认</Button>
             </div>
           }
         />

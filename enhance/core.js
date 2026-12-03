@@ -70,6 +70,8 @@
   var BG_KEY = 'dshx:chat-bg';
   var BUBBLE_KEY = 'dshx:bubble';
   var BUBBLE_AI_KEY = 'dshx:bubble-ai';
+  var BUBBLE_OPACITY_KEY = 'dshx:bubble-opacity';
+  var DEFAULT_BUBBLE_OPACITY = 32;
 
   function getChatBg() {
     return safeGet(BG_KEY) || '';
@@ -116,6 +118,23 @@
     applyTheme();
   }
 
+  function normalizeBubbleOpacity(v) {
+    var value = Number(v);
+    if (!Number.isFinite(value)) return DEFAULT_BUBBLE_OPACITY;
+    return Math.min(80, Math.max(10, Math.round(value)));
+  }
+
+  function getBubbleOpacity() {
+    var stored = safeGet(BUBBLE_OPACITY_KEY);
+    return stored === null ? DEFAULT_BUBBLE_OPACITY : normalizeBubbleOpacity(stored);
+  }
+
+  function setBubbleOpacity(v) {
+    var value = normalizeBubbleOpacity(v);
+    safeSet(BUBBLE_OPACITY_KEY, String(value));
+    applyTheme();
+  }
+
   function safeRemove(key) {
     try { localStorage.removeItem(key); } catch (e) {}
   }
@@ -137,6 +156,7 @@
     // 官方把主题变量定义在 body 上，所以必须同时写 body，否则 html 上的值会被 body 覆盖
     var bub = getBubbleColor();
     var bubAi = getBubbleColorAi();
+    var bubbleOpacity = (getBubbleOpacity() / 100).toFixed(2);
     var targets = [root, body];
     for (var i = 0; i < targets.length; i++) {
       var t = targets[i];
@@ -147,6 +167,7 @@
       else t.style.removeProperty('--dshx-bubble-user-rgb');
       if (bubAi) t.style.setProperty('--dshx-bubble-ai-rgb', bubbleRgb(bubAi));
       else t.style.removeProperty('--dshx-bubble-ai-rgb');
+      t.style.setProperty('--dshx-bubble-opacity', bubbleOpacity);
     }
     if (bub) {
       root.style.setProperty('--dshx-bubble', bub);
@@ -1402,6 +1423,8 @@
     setBubbleColor: setBubbleColor,
     getBubbleColorAi: getBubbleColorAi,
     setBubbleColorAi: setBubbleColorAi,
+    getBubbleOpacity: getBubbleOpacity,
+    setBubbleOpacity: setBubbleOpacity,
     applyTheme: applyTheme,
     // 状态
     lastCtx: null,

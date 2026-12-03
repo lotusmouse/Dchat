@@ -330,6 +330,14 @@
   width: 100%;
 }
 
+/* 与主回复一致：隐藏头像也保留槽位，避免气泡宽度和右边界跳动。 */
+.avatarSlot {
+  display: block;
+  flex: 0 0 38px;
+  width: 38px;
+  min-height: 1px;
+}
+
 .assistantBubble {
   min-width: 0;
 }

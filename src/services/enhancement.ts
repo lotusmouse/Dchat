@@ -58,6 +58,8 @@ type EnhancementCore = {
   setBubbleColor(value: string): void
   getBubbleColorAi(): string
   setBubbleColorAi(value: string): void
+  getBubbleOpacity(): number
+  setBubbleOpacity(value: number): void
   getCustomCss(): string
   setCustomCss(value: string): void
   getCustomCssAi(): string
