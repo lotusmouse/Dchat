@@ -46,11 +46,13 @@ const entries: { page: Exclude<EnhancementPage, 'home'>; label: string }[] = [
 
 const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   --dshx-glass-rgb: var(--dshx-bubble-user-rgb, 208, 204, 225);
+  --dshx-glass-opacity: var(--dshx-bubble-user-opacity, 0.32);
   border-radius: 24px 24px 8px 24px;
 }
 
 [data-dshx-bubble="ai"] {
   --dshx-glass-rgb: var(--dshx-bubble-ai-rgb, 224, 225, 227);
+  --dshx-glass-opacity: var(--dshx-bubble-ai-opacity, 0.32);
   border-radius: 24px 24px 24px 8px;
 }
 
@@ -59,7 +61,8 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   box-sizing: border-box;
   padding: 8px 15px !important;
   border: 1px solid rgba(255, 255, 255, 0.78);
-  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), var(--dshx-bubble-opacity, 0.32)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) / 2))) !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), var(--dshx-glass-opacity, 0.32)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-glass-opacity, 0.32) / 2))) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
   backdrop-filter: blur(20px) saturate(1.25);
   box-shadow:
@@ -70,6 +73,11 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   line-height: 22px;
 }
 
+/* 覆盖增强层的用户气泡实色兜底，不影响官方默认气泡。 */
+html[data-dshx-bubble="1"] #root [data-dshx-bubble="user"] {
+  background-color: transparent !important;
+}
+
 [data-dshx-bubble="ai"] .ds-markdown {
   font-size: 14px;
   line-height: 22px;
@@ -78,7 +86,7 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
 [data-ds-dark-theme] [data-dshx-bubble="user"],
 [data-ds-dark-theme] [data-dshx-bubble="ai"] {
   border-color: rgba(255, 255, 255, 0.22);
-  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) * 0.56)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-bubble-opacity, 0.32) * 0.28))) !important;
+  background-image: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), calc(var(--dshx-glass-opacity, 0.32) * 0.56)), rgba(var(--dshx-glass-rgb), calc(var(--dshx-glass-opacity, 0.32) * 0.28))) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 4px 14px rgba(0, 0, 0, 0.18);
@@ -207,6 +215,7 @@ const EnhancementContent = ({ core }: { core: Core }) => {
   const [bubble, setBubble] = useState(core.getBubbleColor())
   const [bubbleAi, setBubbleAi] = useState(core.getBubbleColorAi())
   const [bubbleOpacity, setBubbleOpacity] = useState(core.getBubbleOpacity())
+  const [bubbleOpacityAi, setBubbleOpacityAi] = useState(core.getBubbleOpacityAi())
   const [customCss, setCustomCss] = useState(core.getCustomCss())
   const [customCssAi, setCustomCssAi] = useState(core.getCustomCssAi())
   const [usage, setUsage] = useState(core.lastUsage)
@@ -706,13 +715,13 @@ const EnhancementContent = ({ core }: { core: Core }) => {
           }
         />
         <Row
-          label="气泡透明度"
+          label="我的气泡透明度"
           action={
             <div className={styles.enhanceActions}>
               <input
                 className={styles.enhanceRange}
                 type="range"
-                aria-label="气泡透明度"
+                aria-label="我的气泡透明度"
                 min="10"
                 max="80"
                 step="1"
@@ -725,6 +734,29 @@ const EnhancementContent = ({ core }: { core: Core }) => {
               />
               <output className={styles.enhanceRangeValue} aria-live="polite">{bubbleOpacity}%</output>
               <Button variant="outlined" size="s" onClick={() => { core.setBubbleOpacity(32); setBubbleOpacity(32) }}>默认</Button>
+            </div>
+          }
+        />
+        <Row
+          label="助手气泡透明度"
+          action={
+            <div className={styles.enhanceActions}>
+              <input
+                className={styles.enhanceRange}
+                type="range"
+                aria-label="助手气泡透明度"
+                min="10"
+                max="80"
+                step="1"
+                value={bubbleOpacityAi}
+                onChange={(event) => {
+                  const value = Number(event.target.value)
+                  core.setBubbleOpacityAi(value)
+                  setBubbleOpacityAi(value)
+                }}
+              />
+              <output className={styles.enhanceRangeValue} aria-live="polite">{bubbleOpacityAi}%</output>
+              <Button variant="outlined" size="s" onClick={() => { core.setBubbleOpacityAi(32); setBubbleOpacityAi(32) }}>默认</Button>
             </div>
           }
         />

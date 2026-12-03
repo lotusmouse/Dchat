@@ -71,6 +71,7 @@
   var BUBBLE_KEY = 'dshx:bubble';
   var BUBBLE_AI_KEY = 'dshx:bubble-ai';
   var BUBBLE_OPACITY_KEY = 'dshx:bubble-opacity';
+  var BUBBLE_OPACITY_AI_KEY = 'dshx:bubble-opacity-ai';
   var DEFAULT_BUBBLE_OPACITY = 32;
 
   function getChatBg() {
@@ -135,6 +136,17 @@
     applyTheme();
   }
 
+  function getBubbleOpacityAi() {
+    var stored = safeGet(BUBBLE_OPACITY_AI_KEY);
+    return stored === null ? DEFAULT_BUBBLE_OPACITY : normalizeBubbleOpacity(stored);
+  }
+
+  function setBubbleOpacityAi(v) {
+    var value = normalizeBubbleOpacity(v);
+    safeSet(BUBBLE_OPACITY_AI_KEY, String(value));
+    applyTheme();
+  }
+
   function safeRemove(key) {
     try { localStorage.removeItem(key); } catch (e) {}
   }
@@ -157,6 +169,7 @@
     var bub = getBubbleColor();
     var bubAi = getBubbleColorAi();
     var bubbleOpacity = (getBubbleOpacity() / 100).toFixed(2);
+    var bubbleOpacityAi = (getBubbleOpacityAi() / 100).toFixed(2);
     var targets = [root, body];
     for (var i = 0; i < targets.length; i++) {
       var t = targets[i];
@@ -168,6 +181,8 @@
       if (bubAi) t.style.setProperty('--dshx-bubble-ai-rgb', bubbleRgb(bubAi));
       else t.style.removeProperty('--dshx-bubble-ai-rgb');
       t.style.setProperty('--dshx-bubble-opacity', bubbleOpacity);
+      t.style.setProperty('--dshx-bubble-user-opacity', bubbleOpacity);
+      t.style.setProperty('--dshx-bubble-ai-opacity', bubbleOpacityAi);
     }
     if (bub) {
       root.style.setProperty('--dshx-bubble', bub);
@@ -1425,6 +1440,8 @@
     setBubbleColorAi: setBubbleColorAi,
     getBubbleOpacity: getBubbleOpacity,
     setBubbleOpacity: setBubbleOpacity,
+    getBubbleOpacityAi: getBubbleOpacityAi,
+    setBubbleOpacityAi: setBubbleOpacityAi,
     applyTheme: applyTheme,
     // 状态
     lastCtx: null,

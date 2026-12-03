@@ -338,9 +338,9 @@
   background: transparent;
   padding: 0;
   box-sizing: border-box;
-  max-width: 100%;
+  max-width: calc(100% - 48px);
 }
 
 .withAvatar .bubbleOn {
-  max-width: calc(100% - 48px);
+  max-width: calc(100% - 72px);
 }

@@ -167,12 +167,12 @@
   background: transparent;
   padding: 0;
   box-sizing: border-box;
-  max-width: 100%;
+  max-width: calc(100% - 48px);
 }
 
-/* 头像只占用气泡缩短出来的空间，长气泡的右边界保持不变。 */
+/* 无头像额外收短 48px，有头像额外收短 24px。 */
 .withAvatar .bubbleOn {
-  max-width: calc(100% - 48px);
+  max-width: calc(100% - 72px);
 }
 
 
