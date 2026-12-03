@@ -69,6 +69,7 @@
 
   var BG_KEY = 'dshx:chat-bg';
   var BUBBLE_KEY = 'dshx:bubble';
+  var BUBBLE_AI_KEY = 'dshx:bubble-ai';
 
   function getChatBg() {
     return safeGet(BG_KEY) || '';
@@ -80,13 +81,38 @@
     applyTheme();
   }
 
+  function normalizeBubbleColor(v) {
+    var value = typeof v === 'string' ? v.trim() : '';
+    return /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '';
+  }
+
+  function bubbleRgb(v) {
+    var value = normalizeBubbleColor(v);
+    if (!value) return '';
+    return [1, 3, 5].map(function (start) {
+      return parseInt(value.slice(start, start + 2), 16);
+    }).join(', ');
+  }
+
   function getBubbleColor() {
-    return safeGet(BUBBLE_KEY) || '';
+    return normalizeBubbleColor(safeGet(BUBBLE_KEY));
   }
 
   function setBubbleColor(v) {
-    if (v) safeSet(BUBBLE_KEY, v);
+    var value = normalizeBubbleColor(v);
+    if (value) safeSet(BUBBLE_KEY, value);
     else safeRemove(BUBBLE_KEY);
+    applyTheme();
+  }
+
+  function getBubbleColorAi() {
+    return normalizeBubbleColor(safeGet(BUBBLE_AI_KEY));
+  }
+
+  function setBubbleColorAi(v) {
+    var value = normalizeBubbleColor(v);
+    if (value) safeSet(BUBBLE_AI_KEY, value);
+    else safeRemove(BUBBLE_AI_KEY);
     applyTheme();
   }
 
@@ -110,12 +136,17 @@
 
     // 官方把主题变量定义在 body 上，所以必须同时写 body，否则 html 上的值会被 body 覆盖
     var bub = getBubbleColor();
+    var bubAi = getBubbleColorAi();
     var targets = [root, body];
     for (var i = 0; i < targets.length; i++) {
       var t = targets[i];
       if (!t || !t.style) continue;
       if (bub) t.style.setProperty('--dsw-specific-bubble', bub);
       else t.style.removeProperty('--dsw-specific-bubble');
+      if (bub) t.style.setProperty('--dshx-bubble-user-rgb', bubbleRgb(bub));
+      else t.style.removeProperty('--dshx-bubble-user-rgb');
+      if (bubAi) t.style.setProperty('--dshx-bubble-ai-rgb', bubbleRgb(bubAi));
+      else t.style.removeProperty('--dshx-bubble-ai-rgb');
     }
     if (bub) {
       root.style.setProperty('--dshx-bubble', bub);
@@ -1369,6 +1400,8 @@
     setChatBg: setChatBg,
     getBubbleColor: getBubbleColor,
     setBubbleColor: setBubbleColor,
+    getBubbleColorAi: getBubbleColorAi,
+    setBubbleColorAi: setBubbleColorAi,
     applyTheme: applyTheme,
     // 状态
     lastCtx: null,

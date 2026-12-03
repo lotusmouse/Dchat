@@ -14,7 +14,6 @@ import {
   useChatFontName,
 } from '../../services/chatFont.js'
 import { Button } from '../base/Button.js'
-import { Select } from '../base/Select.js'
 import { showToast } from '../base/toastState.js'
 import { closeSettings } from './settingsDialogState.js'
 import styles from './Settings.module.css'
@@ -45,18 +44,26 @@ const entries: { page: Exclude<EnhancementPage, 'home'>; label: string }[] = [
   { page: 'backup', label: '增强设置备份' },
 ]
 
-const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"],
+const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
+  --dshx-glass-rgb: var(--dshx-bubble-user-rgb, 208, 204, 225);
+}
+
+[data-dshx-bubble="ai"] {
+  --dshx-glass-rgb: var(--dshx-bubble-ai-rgb, 224, 225, 227);
+}
+
+[data-dshx-bubble="user"],
 [data-dshx-bubble="ai"] {
   box-sizing: border-box;
-  padding: 7px 12px !important;
-  border: 1px solid rgba(255, 255, 255, 0.50);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.18)) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
-  backdrop-filter: blur(18px) saturate(1.35);
+  padding: 8px 15px !important;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), 0.56), rgba(var(--dshx-glass-rgb), 0.28)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.64),
-    0 4px 14px rgba(0, 0, 0, 0.07);
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 4px 14px rgba(0, 0, 0, 0.06);
   color: #1f1f1f;
   font-size: 14px;
   line-height: 22px;
@@ -69,10 +76,10 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"],
 
 [data-ds-dark-theme] [data-dshx-bubble="user"],
 [data-ds-dark-theme] [data-dshx-bubble="ai"] {
-  border-color: rgba(255, 255, 255, 0.15);
-  background: linear-gradient(135deg, rgba(48, 48, 52, 0.44), rgba(24, 24, 28, 0.28)) !important;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, rgba(var(--dshx-glass-rgb), 0.30), rgba(var(--dshx-glass-rgb), 0.15)) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 4px 14px rgba(0, 0, 0, 0.18);
   color: #f5f5f5;
 }`
@@ -197,6 +204,7 @@ const EnhancementContent = ({ core }: { core: Core }) => {
   const [busy, setBusy] = useState(false)
   const [background, setBackground] = useState(core.getChatBg())
   const [bubble, setBubble] = useState(core.getBubbleColor())
+  const [bubbleAi, setBubbleAi] = useState(core.getBubbleColorAi())
   const [customCss, setCustomCss] = useState(core.getCustomCss())
   const [customCssAi, setCustomCssAi] = useState(core.getCustomCssAi())
   const [usage, setUsage] = useState(core.lastUsage)
@@ -665,7 +673,36 @@ const EnhancementContent = ({ core }: { core: Core }) => {
             </div>
           }
         />
-        <Row label="我的气泡颜色" action={<Select ariaLabel="我的气泡颜色" className={styles.bubbleColorSelect} value={bubble} options={[{ value: '', label: '默认' }, { value: '#dbeafe', label: '雾蓝' }, { value: '#d9f2ff', label: '天蓝' }, { value: '#dcfce7', label: '薄荷' }, { value: '#fde2e4', label: '樱粉' }, { value: '#fef3c7', label: '奶黄' }, { value: '#ede9fe', label: '香芋' }, { value: '#e5e7eb', label: '浅灰' }, { value: '#111827', label: '墨黑' }]} onChange={(value) => { core.setBubbleColor(value); setBubble(value) }} />} />
+        <Row
+          label="我的气泡颜色"
+          action={
+            <div className={styles.enhanceActions}>
+              <input
+                className={styles.enhanceColorInput}
+                type="color"
+                aria-label="我的气泡颜色"
+                value={bubble || '#d0cce1'}
+                onChange={(event) => { core.setBubbleColor(event.target.value); setBubble(event.target.value) }}
+              />
+              <Button variant="outlined" size="s" onClick={() => { core.setBubbleColor(''); setBubble('') }}>默认</Button>
+            </div>
+          }
+        />
+        <Row
+          label="助手气泡颜色"
+          action={
+            <div className={styles.enhanceActions}>
+              <input
+                className={styles.enhanceColorInput}
+                type="color"
+                aria-label="助手气泡颜色"
+                value={bubbleAi || '#e0e1e3'}
+                onChange={(event) => { core.setBubbleColorAi(event.target.value); setBubbleAi(event.target.value) }}
+              />
+              <Button variant="outlined" size="s" onClick={() => { core.setBubbleColorAi(''); setBubbleAi('') }}>默认</Button>
+            </div>
+          }
+        />
         <Row
           label="气泡预设"
           action={<Button variant="outlined" size="s" onClick={() => {

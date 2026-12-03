@@ -466,14 +466,6 @@
   }
 }
 
-.enhanceSection .bubbleColorSelect {
-  padding: 0 12px;
-}
-
-.enhanceSection .bubbleColorSelect > span:last-child {
-  display: none;
-}
-
 .enhanceToggle {
   position: relative;
   flex-shrink: 0;

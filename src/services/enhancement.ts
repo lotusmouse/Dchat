@@ -56,6 +56,8 @@ type EnhancementCore = {
   setChatBg(value: string): void
   getBubbleColor(): string
   setBubbleColor(value: string): void
+  getBubbleColorAi(): string
+  setBubbleColorAi(value: string): void
   getCustomCss(): string
   setCustomCss(value: string): void
   getCustomCssAi(): string
