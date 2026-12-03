@@ -73,11 +73,6 @@ const REFINED_GLASS_BUBBLE_CSS = `[data-dshx-bubble="user"] {
   line-height: 22px;
 }
 
-/* 覆盖增强层的用户气泡实色兜底，不影响官方默认气泡。 */
-html[data-dshx-bubble="1"] #root [data-dshx-bubble="user"] {
-  background-color: transparent !important;
-}
-
 [data-dshx-bubble="ai"] .ds-markdown {
   font-size: 14px;
   line-height: 22px;
